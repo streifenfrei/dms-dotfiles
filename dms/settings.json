@@ -903,5 +903,11 @@
   "keyboardOptions": "grp:ctrl_space_toggle",
   "focusFollowsMouse": 0,
   "calendarBackend": "khal",
-  "desktopContextMenu": "off"
+  "desktopContextMenu": "off",
+  "acLockTimeout": 900,
+  "acPostLockMonitorTimeout": 15,
+  "lockBeforeSuspend": true,
+  "batteryLockTimeout": 900,
+  "batteryPostLockMonitorTimeout": 15,
+  "batteryMonitorTimeout": 60
 }
