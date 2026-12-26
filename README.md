@@ -57,12 +57,14 @@ EOF
 
 dms setup            # (re)creates the generated dms/*.lua fragments
 dms plugins restore  # reinstalls audioFx at the pinned revision
+dms restart          # rebuild the theme palette (see note below)
 hyprctl reload && hyprctl configerrors
 ```
 
 ## Notes
 
 - `dms/settings.json` hardcodes my home directory in the theme path — adjust it if you install elsewhere.
+- If the UI shows stock grey/purple colors instead of the beige Autumn palette, the custom theme failed to load at DMS startup (it falls back to the stock "purple" theme silently). Fix: Settings → Wallpaper & colors → re-select "Autumn", or `dms restart` — once the theme file is in place. Check that `customThemeFile` in `settings.json` points to a path that exists on this machine.
 - The wallpaper path `~/pictures/mountains.jpg` is stored in DMS session state (`~/.local/state/dms/session.json`), not in settings.json — hence the python snippet in the install steps.
 - **Load order:** `user.lua` is required *before* the DMS-managed modules, so DMS settings (gaps, rounding, keyboard layouts) win on conflicts. Move the `require("dms.user")` line to the end of `hyprland.lua` to make my values win instead.
 - If a DMS update ever rewrites `hyprland.lua`, re-add the `require("dms.user")` line (a backup lands in `~/.config/hypr/.dms-backups/`).
