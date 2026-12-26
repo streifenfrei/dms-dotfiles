@@ -2,7 +2,7 @@
   "dmsWindowsFloatingSeeded": [
     "hyprland"
   ],
-  "configVersion": 42,
+  "configVersion": 52,
   "keyboardLayouts": "de,de",
   "keyboardVariants": "neo,",
   "currentThemeName": "custom",
@@ -61,10 +61,10 @@
         {
           "id": "focusedWindow",
           "enabled": true,
-          "focusedWindowCompactMode": false,
           "background": false,
           "focusedWindowSize": 1,
-          "focusedWindowShowIcon": false
+          "focusedWindowShowIcon": false,
+          "focusedWindowShowAppName": true
         }
       ],
       "centerWidgets": [
@@ -94,12 +94,30 @@
           "size": 5
         },
         {
-          "id": "cpuUsage",
-          "enabled": true
+          "id": "sysmon",
+          "enabled": true,
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "cpu",
+              "vals": [
+                "usage"
+              ]
+            }
+          ]
         },
         {
-          "id": "memUsage",
-          "enabled": true
+          "id": "sysmon",
+          "enabled": true,
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "memory",
+              "vals": [
+                "used"
+              ]
+            }
+          ]
         },
         {
           "id": "spacer",
@@ -133,7 +151,7 @@
       "maximizeWidgetIcons": false,
       "maximizeWidgetText": false,
       "widgetPadding": 8,
-      "batteryColorMode": "theme",
+      "batteryColorMode": "lowcharging",
       "gothCornersEnabled": false,
       "gothCornerRadiusOverride": false,
       "gothCornerRadiusValue": 58,
@@ -287,10 +305,10 @@
         {
           "id": "focusedWindow",
           "enabled": true,
-          "focusedWindowCompactMode": false,
           "background": false,
           "focusedWindowSize": 1,
-          "focusedWindowShowIcon": false
+          "focusedWindowShowIcon": false,
+          "focusedWindowShowAppName": true
         }
       ],
       "centerWidgets": [
@@ -315,12 +333,30 @@
           "overflowMode": "section"
         },
         {
-          "id": "cpuUsage",
-          "enabled": false
+          "id": "sysmon",
+          "enabled": false,
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "cpu",
+              "vals": [
+                "usage"
+              ]
+            }
+          ]
         },
         {
-          "id": "memUsage",
-          "enabled": false
+          "id": "sysmon",
+          "enabled": false,
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "memory",
+              "vals": [
+                "used"
+              ]
+            }
+          ]
         },
         "notificationButton",
         "battery",
@@ -346,7 +382,7 @@
       "maximizeWidgetIcons": false,
       "maximizeWidgetText": false,
       "widgetPadding": 8,
-      "batteryColorMode": "theme",
+      "batteryColorMode": "lowcharging",
       "gothCornersEnabled": false,
       "gothCornerRadiusOverride": false,
       "gothCornerRadiusValue": 12,
@@ -498,6 +534,7 @@
       "spacing": 8,
       "itemSpacing": 8,
       "margin": 8,
+      "notch": false,
       "bottomGap": 0,
       "transparency": 1,
       "followInterfaceStyle": true,
@@ -505,10 +542,12 @@
       "smartAutoHide": true,
       "useOverlayLayer": false,
       "editOnRightClick": false,
+      "showEditWidgetsInContextMenu": true,
       "showOnFullscreen": false,
       "openOnOverview": false,
       "groupByApp": true,
       "separatePinnedAndRunningApps": false,
+      "showRunningApps": true,
       "restoreSpecialWorkspaceOnClick": false,
       "isolateDisplays": false,
       "indicatorStyle": "circle",
@@ -909,5 +948,8 @@
   "lockBeforeSuspend": true,
   "batteryLockTimeout": 900,
   "batteryPostLockMonitorTimeout": 15,
-  "batteryMonitorTimeout": 60
+  "batteryMonitorTimeout": 60,
+  "motionDuration": 0,
+  "generateThemeAtStartup": false,
+  "hostSurfaceColor": "sc"
 }
