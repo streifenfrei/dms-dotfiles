@@ -12,6 +12,7 @@ Only files that store **my own** settings are tracked. Everything DMS generates 
 |---|---|---|
 | `dms/settings.json` | DMS settings (bars, dock, launcher, keybindings, …) | DMS (my settings) |
 | `dms/themes/autumnLeafs/autumn_leafs.json` | My custom "Autumn" theme | me |
+| `dms/wallpapers/mountains.jpg` | My desktop wallpaper image | me |
 | `dms/plugins.lock.json` | Installed plugins and their exact revisions (audioFx) | `dms plugins lock` |
 | `hypr/hyprland.lua` | Hyprland entry config: DMS startup block + requires | `dms setup` writes it initially, won't clobber it |
 | `hypr/dms/user.lua` | My custom Hyprland settings (layout, animations, window rules) | me — DMS never touches it |
@@ -39,6 +40,21 @@ git clone --bare <remote-url> ~/.dotfiles.git
 git --git-dir=$HOME/.dotfiles.git --work-tree=$HOME/.config config core.excludesFile $HOME/.config/.dotfiles-exclude
 git --git-dir=$HOME/.dotfiles.git --work-tree=$HOME/.config config status.showUntrackedFiles no
 git --git-dir=$HOME/.dotfiles.git --work-tree=$HOME/.config checkout main -- .
+
+# restore the wallpaper (DMS keeps the selection in session state, not settings.json)
+mkdir -p ~/pictures
+cp dms/wallpapers/mountains.jpg ~/pictures/mountains.jpg
+python3 - <<'EOF'
+import json, os
+p = os.path.expanduser("~/.local/state/dms/session.json")
+w = os.path.expanduser("~/pictures/mountains.jpg")
+data = json.load(open(p)) if os.path.exists(p) else {}
+data["wallpaperPath"] = w
+data["wallpaperPathLight"] = w
+data["wallpaperPathDark"] = w
+json.dump(data, open(p, "w"), indent=2)
+EOF
+
 dms setup            # (re)creates the generated dms/*.lua fragments
 dms plugins restore  # reinstalls audioFx at the pinned revision
 hyprctl reload && hyprctl configerrors
@@ -47,6 +63,7 @@ hyprctl reload && hyprctl configerrors
 ## Notes
 
 - `dms/settings.json` hardcodes my home directory in the theme path — adjust it if you install elsewhere.
+- The wallpaper path `~/pictures/mountains.jpg` is stored in DMS session state (`~/.local/state/dms/session.json`), not in settings.json — hence the python snippet in the install steps.
 - **Load order:** `user.lua` is required *before* the DMS-managed modules, so DMS settings (gaps, rounding, keyboard layouts) win on conflicts. Move the `require("dms.user")` line to the end of `hyprland.lua` to make my values win instead.
 - If a DMS update ever rewrites `hyprland.lua`, re-add the `require("dms.user")` line (a backup lands in `~/.config/hypr/.dms-backups/`).
 - Saving in the DMS keybind editor rewrites `binds-user.lua` keeping only `hl.bind`/`hl.unbind` lines — so it only manages binds, never `user.lua`.

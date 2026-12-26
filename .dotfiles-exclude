@@ -13,6 +13,9 @@
 !/dms/themes/autumnLeafs/
 /dms/themes/autumnLeafs/*
 !/dms/themes/autumnLeafs/autumn_leafs.json
+!/dms/wallpapers/
+/dms/wallpapers/*
+!/dms/wallpapers/mountains.jpg
 !/hypr/
 /hypr/*
 !/hypr/hyprland.lua
